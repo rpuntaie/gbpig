@@ -36,6 +36,7 @@ parser.add_argument("-v", "--verbose", action = "count", default = 0, help = "In
 parser.add_argument("json_input_filename", type = str, help = "JSON file which describes the source image along with points of interest (POIs) in pixel coordinates.")
 parser.add_argument("image_output_filename", type = str, help = "Output image file.")
 args = parser.parse_args(sys.argv[1:])
+#args = parser.parse_args("1.json cie2026.jpg".split())
 
 ppgen = PassportGenerator(args)
 ppgen.run()
