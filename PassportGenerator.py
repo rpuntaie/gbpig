@@ -32,7 +32,7 @@ class PassportGenerator():
 			"chin-to-head":			[ 27, 40 ],
 			"chin-to-head-ideal":	[ 32, 36 ],
 			"top-to-eyes":			[ 13, 23 ],
-			"left-to-nose":			[ 15.5, 19.5 ]
+			"left-to-nose":			[ 12.5-2.5, 12.5+2.5 ]
 		},
 		"child": {
 			"left-to-nose":			[ 15.5, 19.5 ],
