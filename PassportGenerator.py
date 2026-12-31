@@ -279,12 +279,12 @@ class PassportGenerator():
 		cmdline = [ "convert", "-size", "%.0fx%.0f" % (self._c_px.x, self._c_px.y), "xc:yellow" if self._args.check else "xc:white" ]
 		text = "Target size: %.0f x %.0f mm, definitions for %s. Inner image %.0f x %.0fmm, bordered image %.0f x %.0fmm. Border size %.0f mm, cutmarks %.0fmm. %d dpi." % (
 			self._c_mm.x, self._c_mm.y, self._args.picture_type, self._i_mm.x, self._i_mm.y, self._bi_mm.x, self._bi_mm.y, self._args.B, self._args.L, self._args.resolution)
-		cmdline += ImageTools.imagemagick_draw_text(self._to_px(V(2, 2)) + V(0, 16), text, color = "#000000", font_size = 16)
 		for at_mm in self._get_image_placements():
 			cmdline += self._place_image(at_mm)
 			cmdline += self._place_cutmarks(at_mm)
 			if self._args.check:
 				cmdline += self._place_debug_marks(at_mm)
+				cmdline += ImageTools.imagemagick_draw_text(self._to_px(V(2, 2)) + V(0, 16), text, color = "#000000", font_size = 16)
 		cmdline += [ self._args.image_output_filename ]
 		#cmdline
 		r=subprocess.run(cmdline, capture_output=True)
